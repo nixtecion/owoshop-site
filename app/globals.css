@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  ::selection {
+    @apply bg-brand-200/80 text-brand-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500/50 ring-offset-2 ring-offset-white;
+  }
+}
+
+body {
+  @apply min-h-screen antialiased;
+  color: rgb(15 23 42);
+  background: linear-gradient(
+    180deg,
+    #f5f9ff 0%,
+    #ffffff 22%,
+    #f0f7ff 55%,
+    #fafcff 100%
+  );
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(37 99 235 / 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(37 99 235 / 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 100% 80% at 50% -10%, black 25%, transparent 70%);
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  z-index: -1;
+  height: 55vh;
+  width: 55vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(59 130 246 / 0.12) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+html.copy-protection body {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html.copy-protection input,
+html.copy-protection textarea,
+html.copy-protection select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* opacity-0 + animate çakışmasını önlemek için: azaltılmış hareket */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
